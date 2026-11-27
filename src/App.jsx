@@ -16,6 +16,7 @@ import Checkout from './pages/Checkout'
 import CompraExitosa from './pages/CompraExitosa'
 import CompraFallida from './pages/CompraFallida'
 import Ofertas from './pages/Ofertas'
+import NosotrosContacto from './pages/NosotrosContacto'
 import productosIniciales from './data/productos.json'
 
 function recuperarProductos() {
@@ -389,6 +390,10 @@ function App() {
             path="/compra-fallida"
             element={<CompraFallida />}
           />
+          <Route
+            path="/nosotros-contacto"
+            element={<NosotrosContacto />}
+          />
         </Routes>
 
         <PiePagina />
@@ -443,6 +448,8 @@ export default App
  *
  * Incorpora las páginas de registro,
  * inicio de sesión y administración de productos.
+ *
+ * Incorpora la página Nosotros y contacto en una sola ruta.
  *
  * Incluye las páginas de Ofertas,
  * Checkout, Compra exitosa y Compra fallida.

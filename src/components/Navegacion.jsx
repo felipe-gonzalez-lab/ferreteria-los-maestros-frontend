@@ -1,4 +1,3 @@
-
 import { NavLink } from 'react-router-dom'
 
 function Navegacion({ carrito }) {
@@ -25,12 +24,8 @@ function Navegacion({ carrito }) {
             Ofertas
           </NavLink>
 
-          <NavLink className="nav-link" to="/nosotros">
-            Nosotros
-          </NavLink>
-
-          <NavLink className="nav-link" to="/contacto">
-            Contacto
+          <NavLink className="nav-link" to="/nosotros-contacto">
+            Nosotros y contacto
           </NavLink>
 
           <NavLink className="nav-link" to="/carrito">
@@ -69,6 +64,12 @@ export default Navegacion
  *
  * Incorpora el enlace Ofertas, que permite acceder
  * a los productos que tengan descuentos configurados.
+ *
+ * Fusiona los enlaces Nosotros y Contacto en una sola opción
+ * denominada Nosotros y contacto.
+ *
+ * Esta opción permite acceder a la información de la empresa,
+ * su trayectoria, ubicación y medios de contacto.
  *
  * Incorpora el enlace Registrarse, que permite acceder
  * al formulario de registro de usuarios.
