@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import BadgeStock from './BadgeStock'
 import { calcularPrecioFinal } from '../utils/precios'
 
@@ -7,6 +8,8 @@ function TarjetaProducto({ producto, agregarAlCarrito }) {
   const [imagenDisponible, setImagenDisponible] = useState(true)
 
   const rutaImagen = `${import.meta.env.BASE_URL}imagenes/productos/${producto.codigo}.jpg`
+
+  const rutaDetalle = `/productos/${producto.codigo}`
 
   const descuento = Number(producto.descuento) || 0
 
@@ -19,21 +22,27 @@ function TarjetaProducto({ producto, agregarAlCarrito }) {
     <div className="col-12 col-md-6 col-lg-4">
       <div className="card h-100">
 
-        <div className="contenedor-imagen-producto">
-          {imagenDisponible ? (
-            <img
-              src={rutaImagen}
-              alt={producto.nombre}
-              className="imagen-producto"
-              loading="lazy"
-              onError={() => setImagenDisponible(false)}
-            />
-          ) : (
-            <div className="imagen-no-disponible">
-              Imagen no disponible
-            </div>
-          )}
-        </div>
+        <Link
+          to={rutaDetalle}
+          className="text-decoration-none text-dark"
+          aria-label={`Ver detalle de ${producto.nombre}`}
+        >
+          <div className="contenedor-imagen-producto">
+            {imagenDisponible ? (
+              <img
+                src={rutaImagen}
+                alt={producto.nombre}
+                className="imagen-producto"
+                loading="lazy"
+                onError={() => setImagenDisponible(false)}
+              />
+            ) : (
+              <div className="imagen-no-disponible">
+                Imagen no disponible
+              </div>
+            )}
+          </div>
+        </Link>
 
         <div className="card-body d-flex flex-column">
           {tieneDescuento && (
@@ -43,7 +52,12 @@ function TarjetaProducto({ producto, agregarAlCarrito }) {
           )}
 
           <h3 className="card-title h5">
-            {producto.nombre}
+            <Link
+              to={rutaDetalle}
+              className="text-decoration-none text-dark"
+            >
+              {producto.nombre}
+            </Link>
           </h3>
 
           <p className="card-text">
@@ -85,7 +99,14 @@ function TarjetaProducto({ producto, agregarAlCarrito }) {
             />
           </p>
 
-          <div className="mt-auto">
+          <div className="mt-auto d-flex flex-wrap gap-2">
+            <Link
+              to={rutaDetalle}
+              className="btn btn-outline-primary"
+            >
+              Ver detalle
+            </Link>
+
             <button
               type="button"
               className="btn btn-primary"
@@ -142,8 +163,20 @@ export default TarjetaProducto
  * Los productos sin descuento mantienen
  * su presentación y precio habitual.
  *
+ * Utiliza Link de React Router DOM para navegar
+ * hacia la vista individual del producto.
+ *
+ * La ruta dinámica se construye utilizando
+ * el código único del producto.
+ *
+ * Permite acceder al detalle haciendo clic
+ * en la imagen, el nombre o el botón Ver detalle.
+ *
  * Conserva el botón Añadir al carrito
  * y su restricción cuando no existe stock.
+ *
+ * Utiliza Bootstrap para organizar los botones
+ * y adaptarlos a diferentes tamaños de pantalla.
  *
  * Centralizar el cálculo evita repetir
  * la misma fórmula en distintos componentes.

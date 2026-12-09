@@ -7,6 +7,7 @@ import Navegacion from './components/Navegacion'
 import PiePagina from './components/PiePagina'
 import Inicio from './pages/Inicio'
 import Productos from './pages/Productos'
+import DetalleProducto from './pages/DetalleProducto'
 import Carrito from './pages/Carrito'
 import AdministrarProductos from './pages/AdministrarProductos'
 import Registro from './pages/Registro'
@@ -332,6 +333,16 @@ function App() {
           />
 
           <Route
+            path="/productos/:codigo"
+            element={
+              <DetalleProducto
+                productos={productos}
+                agregarAlCarrito={agregarAlCarrito}
+              />
+            }
+          />
+
+          <Route
             path="/ofertas"
             element={
               <Ofertas productos={productos} />
@@ -460,6 +471,10 @@ export default App
  * inicio de sesión y administración de productos.
  *
  * Incorpora la página Nosotros y contacto en una sola ruta.
+ *
+ * Incorpora la vista individual de productos mediante
+ * la ruta dinámica /productos/:codigo, utilizando el
+ * catálogo actualizado y la función agregarAlCarrito.
  *
  * Incorpora el listado del blog y las rutas individuales
  * de sus artículos mediante un slug.

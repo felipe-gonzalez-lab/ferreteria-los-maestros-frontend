@@ -1,6 +1,87 @@
 
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { calcularPrecioFinal } from '../utils/precios'
+
+function TarjetaOferta({ producto }) {
+  const [imagenDisponible, setImagenDisponible] = useState(true)
+
+  const rutaImagen = `${import.meta.env.BASE_URL}imagenes/productos/${producto.codigo}.jpg`
+
+  const rutaDetalle = `/productos/${producto.codigo}`
+
+  return (
+    <div className="col-12 col-md-6 col-lg-4">
+      <div className="card h-100 shadow-sm">
+
+        <Link
+          to={rutaDetalle}
+          className="text-decoration-none text-dark"
+          aria-label={`Ver detalle de ${producto.nombre}`}
+        >
+          <div className="contenedor-imagen-producto">
+            {imagenDisponible ? (
+              <img
+                src={rutaImagen}
+                alt={producto.nombre}
+                className="imagen-producto"
+                loading="lazy"
+                onError={() => setImagenDisponible(false)}
+              />
+            ) : (
+              <div className="imagen-no-disponible">
+                Imagen no disponible
+              </div>
+            )}
+          </div>
+        </Link>
+
+        <div className="card-body d-flex flex-column">
+          <span className="badge bg-danger align-self-start mb-3">
+            {producto.descuento}% de descuento
+          </span>
+
+          <h3 className="card-title h5">
+            <Link
+              to={rutaDetalle}
+              className="text-decoration-none text-dark"
+            >
+              {producto.nombre}
+            </Link>
+          </h3>
+
+          <p className="card-text text-muted">
+            {producto.categoria}
+          </p>
+
+          <p className="mb-1">
+            Precio normal:{' '}
+            <span className="text-decoration-line-through">
+              ${producto.precioVenta.toLocaleString('es-CL')}
+            </span>
+          </p>
+
+          <p className="fs-5 fw-bold text-success mb-2">
+            ${calcularPrecioFinal(producto).toLocaleString('es-CL')}
+          </p>
+
+          <p className="text-muted small">
+            Stock disponible: {producto.stock}
+          </p>
+
+          <div className="mt-auto">
+            <Link
+              to={rutaDetalle}
+              className="btn btn-outline-primary"
+            >
+              Ver detalle
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 function Ofertas({ productos = [] }) {
   const productosEnOferta = productos.filter(
@@ -33,50 +114,10 @@ function Ofertas({ productos = [] }) {
 
           <div className="row g-4">
             {productosEnOferta.map((producto) => (
-              <div
-                className="col-12 col-md-6 col-lg-4"
+              <TarjetaOferta
                 key={producto.codigo}
-              >
-                <div className="card h-100 shadow-sm">
-                  <div className="card-body d-flex flex-column">
-                    <span className="badge bg-danger align-self-start mb-3">
-                      {producto.descuento}% de descuento
-                    </span>
-
-                    <h3 className="card-title h5">
-                      {producto.nombre}
-                    </h3>
-
-                    <p className="card-text text-muted">
-                      {producto.categoria}
-                    </p>
-
-                    <p className="mb-1">
-                      Precio normal:{' '}
-                      <span className="text-decoration-line-through">
-                        ${producto.precioVenta.toLocaleString('es-CL')}
-                      </span>
-                    </p>
-
-                    <p className="fs-5 fw-bold text-success mb-2">
-                      ${calcularPrecioFinal(producto).toLocaleString('es-CL')}
-                    </p>
-
-                    <p className="text-muted small">
-                      Stock disponible: {producto.stock}
-                    </p>
-
-                    <div className="mt-auto">
-                      <Link
-                        to="/productos"
-                        className="btn btn-outline-primary"
-                      >
-                        Ver catálogo
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                producto={producto}
+              />
             ))}
           </div>
         </>
@@ -108,11 +149,38 @@ export default Ofertas
  *
  * Muestra únicamente productos con stock disponible.
  *
+ * TarjetaOferta es un componente encargado de
+ * presentar individualmente cada producto en oferta.
+ *
+ * Utiliza useState para controlar la disponibilidad
+ * de la imagen de cada producto.
+ *
+ * Construye la ruta de la imagen utilizando
+ * el código único del producto y BASE_URL de Vite.
+ *
+ * Reutiliza las imágenes almacenadas en la carpeta
+ * public/imagenes/productos.
+ *
+ * Si una imagen no puede cargarse, muestra
+ * el mensaje Imagen no disponible.
+ *
+ * Reutiliza los estilos existentes de las
+ * imágenes del catálogo de productos.
+ *
  * Importa calcularPrecioFinal desde utils/precios.js
  * para obtener el precio promocional.
  *
  * Presenta el precio original, el porcentaje
  * de descuento, el precio final y el stock.
+ *
+ * Utiliza Link de React Router DOM para navegar
+ * hacia la vista individual del producto.
+ *
+ * Permite acceder al detalle haciendo clic
+ * en la imagen, el nombre o el botón Ver detalle.
+ *
+ * Desde el detalle se puede añadir el producto
+ * al carrito de compras.
  *
  * Si no hay productos en oferta,
  * muestra un mensaje informativo.
@@ -120,7 +188,7 @@ export default Ofertas
  * Utiliza Bootstrap para presentar tarjetas
  * adaptables a distintos tamaños de pantalla.
  *
- * Mantiene los enlaces hacia el catálogo.
+ * Mantiene el enlace general hacia el catálogo.
  *
  * El uso de la función compartida permite
  * mantener consistente el cálculo de precios.
