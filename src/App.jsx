@@ -345,7 +345,10 @@ function App() {
           <Route
             path="/ofertas"
             element={
-              <Ofertas productos={productos} />
+              <Ofertas
+                productos={productos}
+                agregarAlCarrito={agregarAlCarrito}
+              />
             }
           />
 
@@ -478,6 +481,8 @@ export default App
  *
  * Incorpora el listado del blog y las rutas individuales
  * de sus artículos mediante un slug.
+ *
+ * Permite añadir productos al carrito desde Ofertas.
  *
  * Incluye las páginas de Ofertas,
  * Checkout, Compra exitosa y Compra fallida.

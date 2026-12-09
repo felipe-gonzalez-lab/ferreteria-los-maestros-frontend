@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { calcularPrecioFinal } from '../utils/precios'
 
-function TarjetaOferta({ producto }) {
+function TarjetaOferta({ producto, agregarAlCarrito }) {
   const [imagenDisponible, setImagenDisponible] = useState(true)
 
   const rutaImagen = `${import.meta.env.BASE_URL}imagenes/productos/${producto.codigo}.jpg`
@@ -69,13 +69,22 @@ function TarjetaOferta({ producto }) {
             Stock disponible: {producto.stock}
           </p>
 
-          <div className="mt-auto">
+          <div className="mt-auto d-flex flex-wrap gap-2">
             <Link
               to={rutaDetalle}
               className="btn btn-outline-primary"
             >
               Ver detalle
             </Link>
+
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => agregarAlCarrito(producto)}
+              disabled={producto.stock <= 0}
+            >
+              Añadir al carrito
+            </button>
           </div>
         </div>
       </div>
@@ -83,7 +92,7 @@ function TarjetaOferta({ producto }) {
   )
 }
 
-function Ofertas({ productos = [] }) {
+function Ofertas({ productos = [], agregarAlCarrito }) {
   const productosEnOferta = productos.filter(
     (producto) =>
       Number(producto.descuento) > 0 &&
@@ -117,6 +126,7 @@ function Ofertas({ productos = [] }) {
               <TarjetaOferta
                 key={producto.codigo}
                 producto={producto}
+                agregarAlCarrito={agregarAlCarrito}
               />
             ))}
           </div>
@@ -142,7 +152,8 @@ export default Ofertas
 /*
  * Ofertas.jsx - Página de ofertas de Ferretería Los Maestros.
  *
- * Recibe el catálogo de productos desde App.jsx.
+ * Recibe el catálogo de productos y la función
+ * agregarAlCarrito desde App.jsx mediante props.
  *
  * Filtra los productos que tienen un descuento
  * válido mayor que cero y hasta cien.
@@ -179,14 +190,20 @@ export default Ofertas
  * Permite acceder al detalle haciendo clic
  * en la imagen, el nombre o el botón Ver detalle.
  *
- * Desde el detalle se puede añadir el producto
- * al carrito de compras.
+ * Incorpora el botón Añadir al carrito para
+ * comprar directamente desde la página de Ofertas.
+ *
+ * Reutiliza la función agregarAlCarrito de App.jsx
+ * para mantener un único carrito de compras.
+ *
+ * Deshabilita el botón de compra cuando
+ * el producto no tiene stock disponible.
+ *
+ * Utiliza Bootstrap para organizar los botones
+ * y adaptar las tarjetas a diferentes pantallas.
  *
  * Si no hay productos en oferta,
  * muestra un mensaje informativo.
- *
- * Utiliza Bootstrap para presentar tarjetas
- * adaptables a distintos tamaños de pantalla.
  *
  * Mantiene el enlace general hacia el catálogo.
  *
