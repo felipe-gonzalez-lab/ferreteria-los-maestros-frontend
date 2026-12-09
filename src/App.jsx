@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import './App.css'
@@ -17,6 +16,8 @@ import CompraExitosa from './pages/CompraExitosa'
 import CompraFallida from './pages/CompraFallida'
 import Ofertas from './pages/Ofertas'
 import NosotrosContacto from './pages/NosotrosContacto'
+import Blog from './pages/Blog'
+import ArticuloBlog from './pages/ArticuloBlog'
 import productosIniciales from './data/productos.json'
 
 function recuperarProductos() {
@@ -394,6 +395,15 @@ function App() {
             path="/nosotros-contacto"
             element={<NosotrosContacto />}
           />
+          <Route
+            path="/blog"
+            element={<Blog />}
+          />
+
+          <Route
+            path="/blog/:slug"
+            element={<ArticuloBlog />}
+          />
         </Routes>
 
         <PiePagina />
@@ -450,6 +460,9 @@ export default App
  * inicio de sesión y administración de productos.
  *
  * Incorpora la página Nosotros y contacto en una sola ruta.
+ *
+ * Incorpora el listado del blog y las rutas individuales
+ * de sus artículos mediante un slug.
  *
  * Incluye las páginas de Ofertas,
  * Checkout, Compra exitosa y Compra fallida.

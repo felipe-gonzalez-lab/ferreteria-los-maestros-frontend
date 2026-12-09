@@ -24,6 +24,10 @@ function Navegacion({ carrito }) {
             Ofertas
           </NavLink>
 
+          <NavLink className="nav-link" to="/blog">
+            Blog
+          </NavLink>
+
           <NavLink className="nav-link" to="/nosotros-contacto">
             Nosotros y contacto
           </NavLink>
@@ -64,6 +68,9 @@ export default Navegacion
  *
  * Incorpora el enlace Ofertas, que permite acceder
  * a los productos que tengan descuentos configurados.
+ *
+ * Incorpora el enlace Blog, que permite acceder
+ * a los artículos informativos de la ferretería.
  *
  * Fusiona los enlaces Nosotros y Contacto en una sola opción
  * denominada Nosotros y contacto.
