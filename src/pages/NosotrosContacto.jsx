@@ -1,3 +1,5 @@
+import MapaUbicacion from '../components/MapaUbicacion'
+
 function NosotrosContacto() {
   return (
     <main className="container py-5">
@@ -118,6 +120,23 @@ function NosotrosContacto() {
           </div>
         </div>
       </section>
+
+      <hr className="my-5" />
+
+      <section className="mb-5">
+        <h2 className="h3 mb-3">Nuestra ubicación</h2>
+
+        <p className="mb-4">
+          Encuéntranos en Avenida Balmaceda 1250,
+          La Serena, Región de Coquimbo.
+          Utiliza el mapa interactivo para conocer
+          nuestra ubicación.
+        </p>
+
+        <div className="rounded shadow-sm">
+          <MapaUbicacion />
+        </div>
+      </section>
     </main>
   )
 }
@@ -128,8 +147,11 @@ export default NosotrosContacto
 /*
   EXPLICACIÓN DEL ARCHIVO NOSOTROSCONTACTO.JSX
 
-  - Este componente reúne las secciones Nosotros y Contacto
-    en una sola página.
+  - Este componente reúne las secciones Nosotros,
+    Contacto y Nuestra ubicación en una sola página.
+
+  - Se importa el componente MapaUbicacion desde
+    la carpeta components.
 
   - La sección Sobre nosotros presenta la historia,
     trayectoria, ubicación, equipo de trabajo y actividad
@@ -176,7 +198,21 @@ export default NosotrosContacto
   - En teléfonos móviles, la imagen se muestra
     debajo del texto.
 
-  - Posteriormente se podrá incorporar un mapa interactivo
-    para mostrar la ubicación de la tienda y su zona
-    de cobertura de despacho.
+  - La sección Nuestra ubicación incorpora un mapa
+    interactivo mediante el componente MapaUbicacion.
+
+  - El mapa utiliza Leaflet y OpenStreetMap.
+
+  - El mapa permite visualizar la ubicación de la tienda,
+    desplazarse y modificar el nivel de zoom.
+
+  - El mapa aprovecha todo el ancho disponible
+    del contenedor.
+
+  - La lógica del mapa se mantiene en un componente
+    independiente para facilitar su mantenimiento
+    y reutilización.
+
+  - La zona de cobertura de despacho queda pendiente
+    para una futura implementación.
 */
