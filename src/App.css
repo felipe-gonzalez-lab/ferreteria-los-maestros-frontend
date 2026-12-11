@@ -38,10 +38,41 @@
   border-radius: 5px;
 }
 
+/* ========================================
+   CATEGORÍAS DE LA PÁGINA PRINCIPAL
+   ======================================== */
+
+.tarjeta-categoria {
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.imagen-categoria {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tarjeta-categoria .card-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 65px;
+}
+
+.tarjeta-categoria:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
 /*
  * App.css - Estilos personalizados de los componentes.
  *
  * Complementa los estilos proporcionados por Bootstrap.
+ *
+ * CATÁLOGO DE PRODUCTOS:
  *
  * contenedor-imagen-producto establece un espacio
  * uniforme con una proporción de 4:3.
@@ -59,6 +90,24 @@
  *
  * imagen-no-disponible mantiene el mismo espacio visual
  * cuando un producto todavía no tiene una fotografía.
+ *
+ * CATEGORÍAS DE LA PÁGINA PRINCIPAL:
+ *
+ * tarjeta-categoria controla la presentación visual
+ * de las tarjetas de categorías.
+ *
+ * imagen-categoria establece una proporción uniforme
+ * de 4:3 para todas las imágenes de las categorías.
+ *
+ * object-fit: cover permite ocupar todo el espacio
+ * disponible sin deformar las imágenes, recortando
+ * sus bordes cuando sea necesario.
+ *
+ * Flexbox permite centrar los nombres de las categorías
+ * horizontal y verticalmente dentro de las tarjetas.
+ *
+ * El efecto hover eleva ligeramente las tarjetas
+ * cuando el usuario posiciona el cursor sobre ellas.
  *
  * Las dimensiones se adaptan al ancho disponible,
  * conservando el diseño responsivo de Bootstrap.
